@@ -1,0 +1,45 @@
+name: Build and release
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      # The zip holds one folder, ready to drop into the Modeler's plugins directory
+      - name: Package plugin
+        run: |
+          mkdir -p package/itba-process-viewer
+          cp -r index.js dist style LICENSE README.md package/itba-process-viewer/
+          cd package && zip -r ../itba-process-viewer.zip itba-process-viewer
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: itba-process-viewer
+          path: itba-process-viewer.zip
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mv itba-process-viewer.zip "itba-process-viewer-${GITHUB_REF_NAME}.zip"
+          gh release create "$GITHUB_REF_NAME" "itba-process-viewer-${GITHUB_REF_NAME}.zip" \
+            --title "$GITHUB_REF_NAME" --generate-notes

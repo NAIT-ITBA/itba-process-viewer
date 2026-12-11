@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ITBA Process Viewer: dev harness</title>
+<link rel="stylesheet" href="/bpmn-js/diagram-js.css">
+<link rel="stylesheet" href="/bpmn-js/bpmn-js.css">
+<link rel="stylesheet" href="/bpmn-js/bpmn-font/css/bpmn-embedded.css">
+<link rel="stylesheet" href="/style/style.css">
+<style>
+  html, body { margin: 0; height: 100%; font-family: "Segoe UI", sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 12px; padding: 6px 12px; border-bottom: 1px solid #e0e0e0; font-size: 13px; color: #525252; }
+  #canvas { flex: 1; min-height: 0; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Dev harness</strong>
+  <span>bpmn-js Modeler + plugin. Drop a .bpmn file anywhere, or</span>
+  <input type="file" id="file" accept=".bpmn,.xml">
+</header>
+<div id="canvas"></div>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+/* ITBA Process Viewer: documentation overlay for bpmn-js / Camunda Desktop Modeler.
+   Every class is prefixed with `itba-` so nothing collides with the Modeler's own styles. */
+
+/* ---------- toolbar (top right of the canvas) ---------- */
+.itba-doc-toolbar {
+  position: absolute; top: 12px; right: 12px; z-index: 100;
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  max-width: calc(100% - 100px);
+  padding: 6px 10px; background: #fff; border: 1px solid #e0e0e0; border-radius: 6px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif; font-size: 13px; color: #161616;
+}
+.itba-doc-toolbar button {
+  font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid #c6c6c6; background: #fff;
+  border-radius: 4px; cursor: pointer; color: #161616;
+}
+.itba-doc-toolbar button:hover { background: #f4f4f4; }
+.itba-doc-toolbar .docs-toggle.on { background: #24a148; border-color: #198038; color: #fff; }
+.itba-doc-toolbar .docs-toggle.on:hover { background: #198038; }
+.itba-doc-toolbar .tour { display: flex; align-items: center; gap: 4px; }
+.itba-doc-toolbar .tour button { width: 28px; padding: 4px 0; font-size: 15px; line-height: 1; }
+.itba-doc-toolbar .tour button:disabled { opacity: .4; cursor: default; background: #fff; }
+.itba-doc-toolbar .pos { min-width: 42px; text-align: center; font-size: 12px; color: #525252; font-variant-numeric: tabular-nums; }
+.itba-doc-toolbar .hl { display: flex; align-items: center; gap: 6px; color: #525252; }
+.itba-doc-toolbar select {
+  font: inherit; font-size: 13px; padding: 3px 6px; border: 1px solid #c6c6c6; border-radius: 4px;
+  background: #fff; color: #161616; cursor: pointer;
+}
+.itba-doc-toolbar select.active { border-color: #8a3ffc; box-shadow: 0 0 0 1px #8a3ffc; }
+.itba-doc-toolbar .zoom { min-width: 40px; text-align: right; font-size: 12px; color: #525252; font-variant-numeric: tabular-nums; cursor: default; }
+.itba-doc-toolbar .credit { font-size: 11px; color: #6f6f6f; white-space: nowrap; padding-left: 8px; border-left: 1px solid #e0e0e0; }
+.itba-doc-toolbar .credit a { color: #0f62fe; font-weight: 600; text-decoration: none; }
+.itba-doc-toolbar .credit a:hover { text-decoration: underline; }
+
+.itba-docs-off .itba-doc-toolbar .tour { display: none; }
+/* Overview: zoomed out past the threshold, so docs step aside for an unobscured process view */
+.itba-docs-overview .itba-doc-toolbar .tour { display: none; }
+.itba-docs-overview .itba-doc-toolbar .zoom { color: #8a3ffc; }
+.itba-docs-off .itba-doc-badge,
+.itba-docs-overview .itba-doc-badge { display: none; }
+
+/* ---------- highlight ---------- */
+.djs-element.itba-hl-dim .djs-visual { opacity: .18; transition: opacity .15s; }
+.djs-element.itba-hl-on .djs-visual { transition: opacity .15s; }
+.djs-element.itba-hl-on .djs-visual > :first-child { stroke: #8a3ffc !important; stroke-width: 2.5px !important; }
+.djs-connection.itba-hl-on .djs-visual > path { stroke: #8a3ffc !important; stroke-width: 2.5px !important; }
+
+/* ---------- doc icons ---------- */
+.itba-doc-badge {
+  width: 18px; height: 18px; border-radius: 50%; background: #0f62fe; color: #fff;
+  font: 700 11px/18px sans-serif; text-align: center; cursor: pointer; box-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+}
+.itba-doc-badge:hover { background: #0043ce; }
+.itba-doc-badge.source { box-shadow: 0 0 0 4px rgba(15, 98, 254, .3); }
+.djs-element.itba-doc-source .djs-visual > :first-child { stroke: #0f62fe !important; stroke-width: 3px !important; }
+
+/* ---------- notes ----------
+   A note is a zero-size overlay anchored right of its icon, holding a leader line (SVG)
+   and the card, which is moved with a transform when dragged. */
+.djs-overlay-itba-doc-note { z-index: 10; }
+.itba-note-wrap { position: relative; width: 0; height: 0; }
+.itba-note-wrap svg.leader { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+.itba-note-wrap svg.leader line { stroke: #0f62fe; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.itba-note-wrap svg.leader circle { fill: #0f62fe; }
+.itba-doc-note {
+  position: absolute; left: 0; top: 0; width: 300px; background: #fff; border: 1px solid #c6c6c6;
+  border-top: 3px solid #0f62fe; border-radius: 4px; box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif; font-size: 13px; line-height: 1.45; color: #161616;
+  cursor: default; text-align: left;
+}
+.itba-doc-note.dragging { box-shadow: 0 8px 20px rgba(0, 0, 0, .25); }
+.itba-doc-note .hd {
+  display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 10px; border-bottom: 1px solid #e0e0e0;
+  cursor: grab; user-select: none; touch-action: none;
+}
+.itba-doc-note.dragging .hd { cursor: grabbing; }
+.itba-doc-note .hd .t { flex: 1; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.itba-doc-note .hd .x {
+  border: 0; background: none; font-size: 18px; line-height: 1; width: 24px; height: 24px; padding: 0;
+  border-radius: 4px; color: #525252; cursor: pointer;
+}
+.itba-doc-note .hd .x:hover { background: #f4f4f4; color: #161616; }
+.itba-doc-note .bd { padding: 8px 10px; max-height: 240px; overflow: auto; }
+/* Bottom-edge resize handle */
+.itba-doc-note .grip {
+  height: 9px; cursor: ns-resize; touch-action: none; display: flex; align-items: center; justify-content: center;
+  border-top: 1px solid #f0f0f0; border-radius: 0 0 4px 4px;
+}
+.itba-doc-note .grip::before { content: ""; width: 32px; height: 3px; border-radius: 2px; background: #c6c6c6; }
+.itba-doc-note .grip:hover, .itba-doc-note.resizing .grip { background: #f4f4f4; }
+.itba-doc-note .grip:hover::before, .itba-doc-note.resizing .grip::before { background: #0f62fe; }
+.itba-doc-note.resizing { box-shadow: 0 8px 20px rgba(0, 0, 0, .25); }
+.itba-doc-note.resizing, .itba-doc-note.resizing * { cursor: ns-resize !important; user-select: none; }
+
+.itba-md p { margin: 0 0 6px; }
+.itba-md ul, .itba-md ol { margin: 0 0 6px; padding-left: 18px; }
+.itba-md code { background: #eee; padding: 1px 4px; border-radius: 3px; }
+.itba-md a { color: #0f62fe; }
